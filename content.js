@@ -166,6 +166,14 @@
     if (managedVideos.has(video)) return;
     managedVideos.add(video);
     applySpeed(video);
+    // YouTube などの SPA は同じ video 要素を使い回し、次の動画を読み込む前に
+    // playbackRate を 1 に戻すため、読み込み時に 1 になっていたら speed をかけ直す。
+    // 1 以外ならサイトの速度メニューで選んだ値とみなし、上書きしない。
+    const reapplyOnLoad = () => {
+      if (video.playbackRate === 1 && speed !== 1) applySpeed(video);
+    };
+    video.addEventListener("loadstart", reapplyOnLoad);
+    video.addEventListener("loadedmetadata", reapplyOnLoad);
     ensureControls(video);
   }
 
