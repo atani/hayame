@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.4](https://github.com/atani/hayame/compare/v1.1.3...v1.1.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* YouTube で別の動画へ移ると再生速度が 1 倍に戻る問題を修正 ([#37](https://github.com/atani/hayame/issues/37)) ([f44db35](https://github.com/atani/hayame/commit/f44db35ae092ecc122dc1396054e4570cc31c0d2))
+
 ## [1.1.3](https://github.com/atani/hayame/compare/v1.1.2...v1.1.3) (2026-02-23)
 
 
